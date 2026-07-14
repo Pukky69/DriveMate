@@ -29,13 +29,15 @@
                         <div class="col-sm-10">
                             <select class="form-control" name="type_id" id="type_id">
                                 @foreach($types as $type)
-                                    <option {{ old('type', $car->type->id) == $type->id ? 'selected' : null }} value="{{ $type->id }}">{{ $type->nama }}</option>
+                                    <option {{ old('type_id', $car->type_id) == $type->id ? 'selected' : '' }} value="{{ $type->id }}">
+    {{ $type->nama }}
+</option>
                                 @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="form-group row border-bottom pb-4">
-                        <label for="price" class="col-sm-2 col-form-label">Harga Sewa</label>
+                        <label for="price" class="col-sm-2 col-form-label">Tarif Sewa</label>
                         <div class="col-sm-10">
                           <input type="number" class="form-control" name="price" value="{{ old('price', $car->price) }}" id="price">
                         </div>

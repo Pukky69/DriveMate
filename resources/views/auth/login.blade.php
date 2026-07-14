@@ -1,62 +1,89 @@
-@extends('layouts.guest')
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
 
-@section('content')
-    <div class="card-body login-card-body">
-        <p class="login-box-msg">{{ __('Login') }}</p>
+<div class="relative min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
 
-        <form action="{{ route('login') }}" method="post">
+    <img src="{{ asset('frontend/images/car_background3.jpg') }}" alt="Car Background"
+         class="absolute inset-0 w-full h-full object-cover object-center z-0 filter brightness-75">
+         
+    <div class="absolute inset-0 bg-black opacity-40 z-10"></div>
+    
+    <div class="relative z-20 bg-white bg-opacity-70 backdrop-blur-custom p-8 sm:p-10 lg:p-12 rounded-xl shadow-2xl w-full max-w-md mx-auto transform transition-all duration-300 scale-95 md:scale-100">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3 text-center">
+            Selamat Datang!
+        </h2>
+        <p class="text-gray-700 text-lg sm:text-xl mb-8 text-center font-medium">
+            {{ __('Silakan masuk untuk melanjutkan') }}
+        </p>
+
+        <form action="{{ route('login') }}" method="post" class="space-y-6">
             @csrf
 
-            <div class="input-group mb-3">
-                <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" placeholder="{{ __('Email') }}" required autofocus>
-                <div class="input-group-append">
-                    <div class="input-group-text">
-                        <span class="fas fa-envelope"></span>
-                    </div>
-                </div>
+            {{-- Input Email --}}
+            <div class="relative">
+                <input type="email" name="email"
+                    class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent text-gray-800 placeholder-gray-500 bg-white bg-opacity-75 @error('email') border-red-500 ring-red-200 @enderror"
+                    placeholder="{{ __('Email Anda') }}" required autofocus>
+                <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600">
+                    <i class="fas fa-envelope"></i>
+                </span>
                 @error('email')
-                <span class="error invalid-feedback">
-                    {{ $message }}
-                </span>
+                    <span class="text-red-600 text-sm mt-1 block">{{ $message }}</span>
                 @enderror
             </div>
 
-            <div class="input-group mb-3">
-                <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="{{ __('Password') }}" required>
-                <div class="input-group-append">
-                    <div class="input-group-text">
-                        <span class="fas fa-lock"></span>
-                    </div>
-                </div>
+            {{-- Input Kata Sandi --}}
+            <div class="relative">
+                <input type="password" name="password" id="password_field"
+                    class="w-full pl-4 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent text-gray-800 placeholder-gray-500 bg-white bg-opacity-75 @error('password') border-red-500 ring-red-200 @enderror"
+                    placeholder="{{ __('Kata Sandi Anda') }}" required>
+                <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-600 cursor-pointer" onclick="togglePasswordVisibility()">
+                    <i id="password_toggle_icon" class="fas fa-eye"></i>
+                </span>
                 @error('password')
-                <span class="error invalid-feedback">
-                    {{ $message }}
-                </span>
+                    <span class="text-red-600 text-sm mt-1 block">{{ $message }}</span>
                 @enderror
             </div>
 
-            <div class="row">
-                <div class="col-8">
-                    <div class="icheck-primary">
-                        <input type="checkbox" id="remember" name="remember">
-                        <label for="remember">
-                            {{ __('Remember Me') }}
-                        </label>
-                    </div>
+            {{-- Remember Me & Tombol Login --}}
+            <div class="flex flex-col sm:flex-row items-center justify-between mt-6 gap-4">
+                {{-- Checkbox "Ingat Saya" --}}
+                <div class="flex items-center custom-checkbox mb-0">
+                    <input type="checkbox" id="remember" name="remember">
+                    <span class="checkmark"></span>
+                    <label for="remember" class="ml-2 text-gray-700 text-base cursor-pointer select-none">
+                        {{ __('Ingat Saya') }}
+                    </label>
                 </div>
-                <!-- /.col -->
-                <div class="col-4">
-                    <button type="submit" class="btn btn-primary btn-block">{{ __('Login') }}</button>
-                </div>
-                <!-- /.col -->
+
+                {{-- Tombol Login --}}
+                <button type="submit"
+                    class="w-full sm:w-auto px-10 py-3 bg-gray-800 text-white font-semibold rounded-full shadow-lg hover:bg-gray-900 transition duration-300 ease-in-out transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-75 text-lg">
+                    {{ __('Masuk') }}
+                </button>
             </div>
         </form>
 
-        @if (Route::has('password.request'))
-            <p class="mb-1">
-                <a href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
+        {{-- Tautan Lupa Kata Sandi & Daftar --}}
+        <div class="mt-8 text-center space-y-3">
+            @if (Route::has('password.request'))
+                <p class="text-gray-700">
+                    <a href="{{ route('password.request') }}"
+                        class="text-gray-700 hover:text-gray-900 font-medium transition duration-300">
+                        {{ __('Lupa Kata Sandi Anda?') }}
+                    </a>
+                </p>
+            @endif
+            <p class="text-gray-700">
+                {{ __('Belum punya akun?') }}
+                <a href="{{ route('register') }}"
+                    class="text-gray-700 hover:text-gray-900 font-medium transition duration-300">
+                    {{ __('Daftar sekarang!') }}
+                </a>
             </p>
-        @endif
+        </div>
     </div>
-    <!-- /.login-card-body -->
-@endsection
+</div>

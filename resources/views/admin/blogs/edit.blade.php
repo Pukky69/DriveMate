@@ -29,7 +29,7 @@
                         <div class="col-sm-10">
                             <select class="form-control" name="type_id" id="type_id">
                                 @foreach($types as $type)
-                                    <option {{ old('type', $blog->type->id) == $type->id ? 'selected' : null }} value="{{ $type->id }}">{{ $type->nama }}</option>
+                                  <option {{ old('type_id', $blog->type_id) == $type->id ? 'selected' : null }} value="{{ $type->id }}">{{ $type->nama }}</option>
                                 @endforeach
                             </select>
                         </div>

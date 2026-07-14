@@ -32,11 +32,6 @@
                 <a class="nav-link" data-toggle="dropdown" href="#" aria-expanded="false">
                     {{ auth()->user()->name }}
                 </a>
-                <div class="dropdown-menu dropdown-menu-right" style="left: inherit; right: 0px;">
-                    <a href="{{ route('admin.profile.show') }}" class="dropdown-item">
-                        <i class="mr-2 fas fa-file"></i>
-                        {{ __('My profile') }}
-                    </a>
                     <div class="dropdown-divider"></div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -59,7 +54,7 @@
             <img src="{{ asset('images/AdminLTELogo.png') }}" alt="AdminLTE Logo"
                  class="brand-image img-circle elevation-3"
                  style="opacity: .8">
-            <span class="brand-text font-weight-light">AdminLTE 3</span>
+            <span class="brand-text font-weight-light">Admin</span>
         </a>
 
         @include('layouts.navigation')
@@ -92,7 +87,7 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div> 
-                </div><!-- /.container-fluid -->
+                </div>
             </div>
         @endif
         @yield('content')
@@ -107,21 +102,7 @@
             <p>Sidebar content</p>
         </div>
     </aside>
-    <!-- /.control-sidebar -->
-
-    <!-- Main Footer -->
-    <footer class="main-footer">
-        <!-- To the right -->
-        <div class="float-right d-none d-sm-inline">
-            Anything you want
-        </div>
-        <!-- Default to the left -->
-        <strong>Copyright &copy; 2014-2021 <a href="https://adminlte.io">AdminLTE.io</a>.</strong> All rights reserved.
-    </footer>
 </div>
-<!-- ./wrapper -->
-
-<!-- REQUIRED SCRIPTS -->
 
 @vite('resources/js/app.js')
 <!-- AdminLTE App -->

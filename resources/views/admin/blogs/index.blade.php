@@ -38,7 +38,7 @@
                                     <img width="80" src="{{ Storage::url($blog->image) }}" alt="">
                                   </a>
                                 </td>
-                                <td>{{ $blog->type->nama }}</td>
+                                <td>{{ $blog->type->nama ?? 'Kategori Tidak Ditemukan' }}</td>
                                 <td>{{ $blog->excerpt }}</td>
                                 <td>{{ $blog->statusLabel() }}</td>
                                 <td>

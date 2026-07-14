@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -21,6 +20,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'is_admin', 
     ];
 
     /**
@@ -40,5 +40,24 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'is_admin' => 'boolean',
     ];
+
+    /**
+     * Metode helper untuk memeriksa apakah user adalah admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->is_admin;
+    }
+
+    /**
+     * Relasi ke model Customer (jika user memiliki satu customer).
+     * Ini penting jika Anda mengakses $order->customer->user->name atau $order->customer->hp
+     */
+    public function customer()
+    {
+        return $this->hasOne(Customer::class);
+    }
 }

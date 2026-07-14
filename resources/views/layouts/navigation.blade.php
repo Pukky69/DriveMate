@@ -3,7 +3,7 @@
     <!-- Sidebar user panel (optional) -->
     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
         <div class="info">
-            <a href="{{ route('admin.profile.show') }}" class="d-block">{{ Auth::user()->name }}</a>
+            <a class="d-block">{{ Auth::user()->name }}</a>
         </div>
     </div>
 
@@ -47,14 +47,14 @@
                 </a>
             </li>
 
-            <li class="nav-item">
+            <!--<li class="nav-item">
                 <a href="{{ route('admin.testimonials.index') }}" class="nav-link">
                     <i class="nav-icon fa fa-quote-left"></i>
                     <p>
                         {{ __('Testimonial') }}
                     </p>
                 </a>
-            </li>
+            </li>-->
 
             <li class="nav-item">
                 <a href="{{ route('admin.blogs.index') }}" class="nav-link">

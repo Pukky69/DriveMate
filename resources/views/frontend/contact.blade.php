@@ -1,24 +1,18 @@
 @extends('frontend.layout')
 
 @section('content')
-<div
-        class="hero inner-page"
-        style="background-image: url('{{ asset('frontend/images/hero_1_a.jpg') }}')"
-      >
-        <div class="container">
-          <div class="row align-items-end">
-            <div class="col-lg-5">
-              <div class="intro">
-                <h1><strong>About</strong></h1>
-                <div class="custom-breadcrumbs">
-                  <a href="index.html">Home</a> <span class="mx-2">/</span>
-                  <strong>About</strong>
+<div class="hero inner-page" style="background-image: url('{{ asset('frontend/images/hero_1_a.jpg') }}');">
+    <div class="container">
+        <div class="row align-items-end justify-content-center text-center">
+            <div class="col-lg-7">
+                <div class="intro">
+                    <h1><strong>Kontak</strong></h1>
+                    <div class="custom-breadcrumbs"><a href="{{ url('/') }}">Beranda</a> <span class="mx-2">/</span> <strong>Kontak</strong></div> {{-- Mengubah link home dan teks --}}
                 </div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
+    </div>
+</div>
 
       <div class="site-section bg-light" id="contact-section">
         <div class="container">
@@ -51,7 +45,7 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div> 
-                </div><!-- /.container-fluid -->
+                </div>
             </div>
         @endif
             </div>

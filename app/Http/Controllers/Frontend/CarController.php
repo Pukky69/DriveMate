@@ -7,7 +7,7 @@ use App\Models\Booking;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\BookingRequest;
-
+use Illuminate\Support\Facades\Auth;
 class CarController extends Controller
 {
     public function index(Request $request)
@@ -24,7 +24,11 @@ class CarController extends Controller
 
     public function show(Car $car)
     {
-        return view('frontend.car.show', compact('car'));
+        if (!Auth::check()) {
+        return redirect()->route('login')->with('error', 'Anda harus login terlebih dahulu.');
+    }
+    else{return view('frontend.car.show', compact('car'));}
+        
     }
 
     public function store(BookingRequest $request)

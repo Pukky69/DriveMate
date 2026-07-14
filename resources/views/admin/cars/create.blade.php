@@ -34,7 +34,7 @@
                         </div>
                     </div>
                     <div class="form-group row border-bottom pb-4">
-                        <label for="price" class="col-sm-2 col-form-label">Harga Sewa</label>
+                        <label for="price" class="col-sm-2 col-form-label">Tarif Sewa</label>
                         <div class="col-sm-10">
                           <input type="number" class="form-control" name="price" value="{{ old('price') }}" id="price">
                         </div>

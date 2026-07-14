@@ -21,3 +21,10 @@ class AdminSeeder extends Seeder
         ]);
     }
 }
+//untuk user login
+//1. user@gmail.com
+//password
+//2. smith@gmail.com
+//smith123
+//3. cosmic69@gmail.com
+//cosmic123
